@@ -5,6 +5,14 @@ import { Analytics } from "@vercel/analytics/react";
 import { PostHogProvider } from "@/providers/PostHogProvider";
 import { Metadata } from "next";
 
+// Vercel exposes the production domain at build time; NEXT_PUBLIC_SITE_URL
+// overrides it (custom domain, GitHub Pages).
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
   title: {
     default: "Custom Forms",
@@ -15,11 +23,6 @@ export const metadata: Metadata = {
   authors: [{ name: "ID" }],
   creator: "ID",
   publisher: "Custom Forms",
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-  },
   robots: {
     index: true,
     follow: true,
@@ -31,22 +34,14 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-          metadataBase: new URL(process.env.NODE_ENV === 'production' ? 'https://damiensolo.github.io/linarc-form-builder' : 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: process.env.NODE_ENV === 'production' ? 'https://damiensolo.github.io/linarc-form-builder' : 'http://localhost:3000',
+    url: siteUrl,
     siteName: "Custom Forms",
     title: "Custom Forms",
     description: "Create responsive forms with a lightweight form builder.",
-    images: [
-      {
-        url: "",
-        width: 1200,
-        height: 630,
-        alt: "",
-      },
-    ],
   },
 };
 
