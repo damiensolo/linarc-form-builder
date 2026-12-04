@@ -10,6 +10,11 @@ const isGithubPages = process.env.GITHUB_PAGES === 'true';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lets client code prefix files from public/ (plain <img>/CSS urls are not
+  // rewritten by basePath automatically).
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGithubPages ? '/linarc-form-builder' : '',
+  },
   // Pin the workspace root so a stray lockfile higher up the tree is ignored.
   outputFileTracingRoot: projectRoot,
   turbopack: {

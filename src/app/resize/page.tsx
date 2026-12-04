@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export default function ResizePlaygroundPage() {
   const [preview, setPreview] = React.useState(false);
   const [imgSize, setImgSize] = React.useState<{ width: number; height: number } | null>(null);
-  const backgroundSrc = "/resize-bg.png"; // Place your screenshot at public/resize-bg.png
+  const backgroundSrc = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/resize-bg.png`; // Place your screenshot at public/resize-bg.png
 
   return (
     <main className="mx-auto w-full max-w-5xl p-6">
